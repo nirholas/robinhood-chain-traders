@@ -1,7 +1,7 @@
 {
   "name": "hood-traders",
   "version": "0.2.1",
-  "description": "A framework and runnable fleet of autonomous agents that trade Robinhood Chain (4663) memecoins and watch Stock Token premium/discount \u2014 real quotes, real risk caps, real signed swaps, live P&L dashboard.",
+  "description": "A framework and runnable fleet of autonomous agents that trade Robinhood Chain (4663) memecoins and watch Stock Token premium/discount — real quotes, real risk caps, real signed swaps, live P&L dashboard.",
   "keywords": [
     "robinhood-chain",
     "trading-agent",
@@ -61,7 +61,7 @@
     "better-sqlite3": "^11.8.0",
     "hoodchain": "^0.1.1",
     "viem": "^2.55.0",
-    "ws": "^8.18.0"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.0",
@@ -71,5 +71,9 @@
     "tsx": "^4.19.0",
     "typescript": "^5.9.0",
     "vitest": "^5.0.5"
+  },
+  "overrides": {
+    "ws@>=8.0.0 <8.23.0": "^8.23.1",
+    "ws@>=7.0.0 <7.5.14": "^7.5.14"
   }
 }

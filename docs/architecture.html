@@ -3,8 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Architecture — hood-traders</title>
-  <meta name="description" content="The observe → decide → simulate → risk-check → execute → journal loop behind every hood-traders agent." />
+  <title>Architecture: the hood-traders agent loop</title>
+<meta name="description" content="How each hood-traders agent runs observe, decide, simulate, risk-check, execute and journal on every tick, and where the risk engine and kill switch sit.">
+<link rel="canonical" href="https://nirholas.github.io/robinhood-chain-traders/architecture.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hood-traders">
+<meta property="og:title" content="Architecture: the hood-traders agent loop">
+<meta property="og:description" content="The observe, decide, simulate, risk-check, execute and journal loop behind every hood-traders agent.">
+<meta property="og:url" content="https://nirholas.github.io/robinhood-chain-traders/architecture.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Architecture: the hood-traders agent loop">
+<meta name="twitter:description" content="The observe, decide, simulate, risk-check, execute and journal loop behind every hood-traders agent.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%236d5ef8%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%232fd0e0%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%2713%27%20fill%3D%27url(%23g)%27%2F%3E%3C%2Fsvg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -129,12 +138,11 @@
       accidental-live path.
     </p>
 
-    <h2>Why a fresh framework and not hoodkit</h2>
+    <h2>Which SDK it uses</h2>
     <p>
-      This package's prompt called for building on <code>hoodkit</code> (the wave-2 advanced
-      SDK wrapper) if it existed. At build time it had not shipped, so <code>hood-traders</code>
-      talks to <code>hoodchain</code> (the core SDK) directly through <code>src/framework/market.ts</code>
-      — a thin adapter that is the only place a future <code>hoodkit</code> swap-in would touch.
+      <code>hood-traders</code> talks to <code>hoodchain</code> (the core SDK, on npm) directly
+      through <code>src/framework/market.ts</code>, a thin adapter that holds every chain read
+      the strategies make. It does not use <code>hoodkit</code> or <code>hood-js</code>.
     </p>
 
     <footer class="footer">

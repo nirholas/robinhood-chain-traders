@@ -3,8 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>hood-traders — autonomous trading agents for Robinhood Chain</title>
-  <meta name="description" content="A framework and runnable fleet of autonomous agents that trade Robinhood Chain memecoins and watch Stock Token premium/discount. Real risk caps, real signed swaps, live decision journal." />
+  <title>hood-traders: autonomous trading agents for Robinhood Chain</title>
+<meta name="description" content="hood-traders is a TypeScript framework and fleet of autonomous agents for Robinhood Chain (chain ID 4663): memecoin and Stock Token premium strategies, hard risk caps, paper mode by default and a live decision journal.">
+<link rel="canonical" href="https://nirholas.github.io/robinhood-chain-traders/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hood-traders">
+<meta property="og:title" content="hood-traders: autonomous trading agents for Robinhood Chain">
+<meta property="og:description" content="TypeScript framework and fleet of autonomous agents for Robinhood Chain with hard risk caps, paper mode by default and a live decision journal.">
+<meta property="og:url" content="https://nirholas.github.io/robinhood-chain-traders/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="hood-traders: autonomous trading agents for Robinhood Chain">
+<meta name="twitter:description" content="TypeScript framework and fleet of autonomous agents for Robinhood Chain with hard risk caps, paper mode by default and a live decision journal.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "hood-traders", "description": "Autonomous trading agent framework and runnable fleet for Robinhood Chain (chain ID 4663), with risk caps, paper mode and a SQLite decision journal.", "codeRepository": "https://github.com/nirholas/robinhood-chain-traders", "programmingLanguage": "TypeScript", "url": "https://nirholas.github.io/robinhood-chain-traders/", "author": {"@type": "Person", "name": "nirholas", "url": "https://github.com/nirholas"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is hood-traders?", "acceptedAnswer": {"@type": "Answer", "text": "hood-traders is a TypeScript framework and a ready-to-run fleet of three autonomous agents for Robinhood Chain (chain ID 4663): launch-sniper, momentum and premium-watch. Each agent combines a strategy, a risk budget and a SQLite decision journal."}}, {"@type": "Question", "name": "Does it spend real money by default?", "acceptedAnswer": {"@type": "Answer", "text": "No. Paper mode is the default and simulates fills against live Chainlink prices and Uniswap v3 quotes. Live mode needs both HOOD_TRADERS_LIVE=1 and a valid ROBINHOOD_CHAIN_PRIVATE_KEY; if either is missing the fleet starts in paper mode."}}, {"@type": "Question", "name": "How do I run it without a wallet?", "acceptedAnswer": {"@type": "Answer", "text": "Run npx -y hood-traders, or clone the repository and run npm install, npm run build and npm run fleet, or use docker compose up --build. Then open http://localhost:4670. Paper mode needs no key and no configuration."}}, {"@type": "Question", "name": "What risk limits are enforced?", "acceptedAnswer": {"@type": "Answer", "text": "Before every order the risk engine checks the kill switch, cooldown, slippage bound, per-agent position cap, per-agent daily spend and the fleet-wide daily spend cap, and refuses when any check fails. Sells are exempt from the position and spend caps but still honor the kill switch, cooldown and slippage bound."}}, {"@type": "Question", "name": "How do I stop it?", "acceptedAnswer": {"@type": "Answer", "text": "Press Ctrl-C or send SIGTERM, create the file named by KILL_FILE (default ./KILL), or send POST /api/kill to the dashboard. Each halts new orders across every agent; none of them force-sells open positions."}}]}
+</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%236d5ef8%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%232fd0e0%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%2713%27%20fill%3D%27url(%23g)%27%2F%3E%3C%2Fsvg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -25,7 +40,6 @@
       <div class="hero-badges">
         <span class="badge paper">◆ paper mode by default</span>
         <span class="badge">Robinhood Chain 4663 / 46630</span>
-        <span class="badge">Apache-2.0 licensed</span>
       </div>
       <h1>Autonomous agents that trade Robinhood Chain — with real risk caps and a live decision journal.</h1>
       <p class="lede">
@@ -94,6 +108,21 @@
         </div>
       </div>
       <p><a href="strategies.html">Full strategy docs with live examples →</a></p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <h3>What is hood-traders?</h3>
+      <p>hood-traders is a TypeScript framework and a ready-to-run fleet of three autonomous agents for Robinhood Chain (chain ID 4663): launch-sniper, momentum and premium-watch. Each agent combines a strategy, a risk budget and a SQLite decision journal.</p>
+      <h3>Does it spend real money by default?</h3>
+      <p>No. Paper mode is the default and simulates fills against live Chainlink prices and Uniswap v3 quotes. Live mode needs both HOOD_TRADERS_LIVE=1 and a valid ROBINHOOD_CHAIN_PRIVATE_KEY; if either is missing the fleet starts in paper mode.</p>
+      <h3>How do I run it without a wallet?</h3>
+      <p>Run npx -y hood-traders, or clone the repository and run npm install, npm run build and npm run fleet, or use docker compose up --build. Then open http://localhost:4670. Paper mode needs no key and no configuration.</p>
+      <h3>What risk limits are enforced?</h3>
+      <p>Before every order the risk engine checks the kill switch, cooldown, slippage bound, per-agent position cap, per-agent daily spend and the fleet-wide daily spend cap, and refuses when any check fails. Sells are exempt from the position and spend caps but still honor the kill switch, cooldown and slippage bound.</p>
+      <h3>How do I stop it?</h3>
+      <p>Press Ctrl-C or send SIGTERM, create the file named by KILL_FILE (default ./KILL), or send POST /api/kill to the dashboard. Each halts new orders across every agent; none of them force-sells open positions.</p>
+      <p>More questions are answered in the <a href="https://github.com/nirholas/robinhood-chain-traders#faq" target="_blank" rel="noopener">README FAQ</a>.</p>
     </section>
 
     <div class="callout danger">

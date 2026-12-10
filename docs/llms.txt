@@ -1,0 +1,18 @@
+# hood-traders
+
+> hood-traders (GitHub repo robinhood-chain-traders, npm package hood-traders) is a TypeScript framework and runnable fleet of three autonomous agents for Robinhood Chain (chain ID 4663, testnet 46630). They trade memecoins launched on NOXA and The Odyssey and watch Stock Token premium and discount against Chainlink. Every order passes a risk engine first, paper mode is the default, and every decision is journaled to SQLite behind a live dashboard.
+
+## Pages
+
+- [Overview and FAQ](https://nirholas.github.io/robinhood-chain-traders/): what the fleet is, a live Robinhood Chain ticker and answers to common questions
+- [Quickstart](https://nirholas.github.io/robinhood-chain-traders/quickstart.html): run in paper mode with npx, npm or Docker, then go live
+- [Architecture](https://nirholas.github.io/robinhood-chain-traders/architecture.html): the observe, decide, simulate, risk-check, execute and journal loop
+- [Strategies](https://nirholas.github.io/robinhood-chain-traders/strategies.html): launch-sniper, momentum and premium-watch, with edge hypotheses and failure modes
+
+## Source
+
+- [README](https://github.com/nirholas/robinhood-chain-traders/blob/main/README.md)
+- [AGENTS.md](https://github.com/nirholas/robinhood-chain-traders/blob/main/AGENTS.md): build, test and layout notes for coding agents
+- [Full README for LLMs](https://github.com/nirholas/robinhood-chain-traders/blob/main/llms-full.txt)
+- [npm package](https://www.npmjs.com/package/hood-traders)
+- [Issues](https://github.com/nirholas/robinhood-chain-traders/issues)

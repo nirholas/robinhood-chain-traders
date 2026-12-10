@@ -1,6 +1,6 @@
 # robinhood-chain-traders
 
-> A framework and runnable fleet of autonomous agents that trade Robinhood Chain memecoins and watch Stock Token premium/discount: real quotes, real risk caps, live P&L.
+> hood-traders (GitHub repo robinhood-chain-traders, npm package hood-traders) is a TypeScript framework and runnable fleet of three autonomous agents for Robinhood Chain (chain ID 4663) that trade memecoins and watch Stock Token premium and discount, with risk caps checked before every order, paper mode by default and a SQLite decision journal.
 
 robinhood-chain-traders is an open-source repository by nirholas, part of the three.ws ecosystem.
 
@@ -15,6 +15,7 @@ robinhood-chain-traders is an open-source repository by nirholas, part of the th
 - [Configuration](https://github.com/nirholas/robinhood-chain-traders/blob/HEAD/README.md#configuration)
 - [Kill switch](https://github.com/nirholas/robinhood-chain-traders/blob/HEAD/README.md#kill-switch)
 - [Development](https://github.com/nirholas/robinhood-chain-traders/blob/HEAD/README.md#development)
+- [FAQ](https://github.com/nirholas/robinhood-chain-traders/blob/HEAD/README.md#faq)
 - [AGENTS.md](https://github.com/nirholas/robinhood-chain-traders/blob/HEAD/AGENTS.md): guidance for coding agents
 - [Full text for LLMs](https://github.com/nirholas/robinhood-chain-traders/blob/HEAD/llms-full.txt): the README inlined
 

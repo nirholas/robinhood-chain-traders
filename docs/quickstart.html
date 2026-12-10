@@ -3,8 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quickstart — hood-traders</title>
-  <meta name="description" content="Run your own hood-traders fleet in 5 minutes, paper mode, zero config." />
+  <title>Quickstart: run the hood-traders fleet in paper mode</title>
+<meta name="description" content="Run hood-traders in paper mode in about five minutes with npx, npm or Docker, then open the dashboard on port 4670. No wallet or key needed.">
+<link rel="canonical" href="https://nirholas.github.io/robinhood-chain-traders/quickstart.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hood-traders">
+<meta property="og:title" content="Quickstart: run the hood-traders fleet in paper mode">
+<meta property="og:description" content="Run the hood-traders fleet in paper mode with npx, npm or Docker. No wallet or key needed.">
+<meta property="og:url" content="https://nirholas.github.io/robinhood-chain-traders/quickstart.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Quickstart: run the hood-traders fleet in paper mode">
+<meta name="twitter:description" content="Run the hood-traders fleet in paper mode with npx, npm or Docker. No wallet or key needed.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%236d5ef8%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%232fd0e0%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%2713%27%20fill%3D%27url(%23g)%27%2F%3E%3C%2Fsvg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -24,18 +33,17 @@
     <h1>Run your own fleet in 5 minutes</h1>
     <p class="lede">Paper mode by default — simulates fills against live market data, moves no real funds, needs no wallet or key.</p>
 
-    <h2>1. Clone both repos</h2>
+    <h2>1. Fastest: run the npm package</h2>
     <p>
-      <code>hood-traders</code> depends on <a href="https://github.com/nirholas/robinhood-chain-sdk">hoodchain</a>,
-      which isn't on npm yet — check them out as siblings:
+      Requires Node.js 22.20+ or 24.5+. The package is <code>hood-traders</code> on npm and pulls in
+      <a href="https://github.com/nirholas/robinhood-chain-sdk">hoodchain</a> from the registry.
     </p>
-    <pre><code>git clone https://github.com/nirholas/robinhood-chain-traders.git
-git clone https://github.com/nirholas/robinhood-chain-sdk.git
-cd robinhood-chain-traders</code></pre>
+    <pre><code>npx -y hood-traders</code></pre>
 
-    <h2>2. Install and build</h2>
-    <pre><code>npm install
-npm i ../robinhood-chain-sdk   # local link until hoodchain publishes
+    <h2>2. Or from a clone</h2>
+    <pre><code>git clone https://github.com/nirholas/robinhood-chain-traders.git
+cd robinhood-chain-traders
+npm install
 npm run build</code></pre>
 
     <h2>3. Run the fleet</h2>
@@ -43,9 +51,8 @@ npm run build</code></pre>
     <p>Open <a href="http://localhost:4670">http://localhost:4670</a> — the dashboard is live immediately: fleet equity, per-agent positions, and the decision journal streaming from real mainnet ticks.</p>
 
     <h2>Or: Docker, zero local Node needed</h2>
-    <pre><code>cd hood-traders
-docker compose up --build</code></pre>
-    <p>Same result. The compose file's build context is the parent directory so it can reach the sibling <code>robinhood-chain-sdk</code> checkout from step 1.</p>
+    <pre><code>docker compose up --build   # from the repository root</code></pre>
+    <p>Same result. The build context is the repository itself; <code>hoodchain</code> resolves from npm.</p>
 
     <h2>Try the kill switch</h2>
     <pre><code># any one of these halts new orders across every agent immediately
@@ -63,7 +70,7 @@ curl -X POST http://localhost:4670/api/kill    # HTTP
 #   HOOD_TRADERS_LIVE=1
 #   ROBINHOOD_CHAIN_PRIVATE_KEY=0x...
 npm run fleet</code></pre>
-    <p>Both <code>HOOD_TRADERS_LIVE=1</code> and a valid key are required — missing either keeps you in paper mode.</p>
+    <p>Both <code>HOOD_TRADERS_LIVE=1</code> and a valid key are required — missing either keeps you in paper mode. The fleet reads <code>.env</code> from the directory you start it in; a variable already set in your shell wins over the file.</p>
 
     <h2>Tune a strategy</h2>
     <p>Edit <code>src/main.ts</code> — every strategy takes a params object:</p>

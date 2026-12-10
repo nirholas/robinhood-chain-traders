@@ -9,7 +9,7 @@ description: Run the hood-traders fleet of autonomous Robinhood Chain agents in 
 
 ## Run it (paper mode)
 
-The package is on npm and its bin is `hood-traders`. Node 20+.
+The package is on npm and its bin is `hood-traders`. Node 22.20+ or 24.5+.
 
 ```bash
 npx -y hood-traders
